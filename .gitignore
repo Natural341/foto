@@ -1,0 +1,7 @@
+assets/uploads/
+nayinom/
+aura-archive/node_modules/
+aura-archive/.next/
+.env
+.DS_Store
+Thumbs.db

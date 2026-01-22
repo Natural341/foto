@@ -1,0 +1,46 @@
+// SQLite Database Setup
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Image {
+  id          Int      @id @default(autoincrement())
+  type        String   @default("image") // 'image' or 'video'
+  url         String
+  title       String
+  author      String
+  aspectRatio Float    @map("aspect_ratio")
+  createdAt   DateTime @default(now()) @map("created_at")
+  thumbnail   String?
+  note        String?
+  rating      Int      @default(0)
+  filters     String?  // JSON string storage for filters
+
+  tags        ImageTag[]
+
+  @@map("images")
+}
+
+model Tag {
+  id     Int        @id @default(autoincrement())
+  name   String     @unique
+  images ImageTag[]
+
+  @@map("tags")
+}
+
+model ImageTag {
+  imageId Int @map("image_id")
+  tagId   Int @map("tag_id")
+
+  image Image @relation(fields: [imageId], references: [id], onDelete: Cascade)
+  tag   Tag   @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([imageId, tagId])
+  @@map("image_tags")
+}
